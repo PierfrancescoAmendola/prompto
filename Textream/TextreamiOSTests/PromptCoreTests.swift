@@ -426,14 +426,6 @@ struct PromptCoreTests {
     }
 
     @Test
-    func aboutLinksToTheTextreamMacApp() {
-        #expect(
-            TextreamAppInfo.macAppStoreURL.absoluteString
-                == "https://apps.apple.com/app/textream/id6800061488"
-        )
-    }
-
-    @Test
     func bundledOpenDyslexicLicenseIsAvailableToTheAboutScreen() throws {
         let url = try #require(
             Bundle.main.url(forResource: "OpenDyslexic-OFL", withExtension: "txt")

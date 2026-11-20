@@ -410,7 +410,7 @@ class BrowserServer {
 
         <div id="waiting">
           <div class="icon">📡</div>
-          <div class="title">Waiting for Textream…</div>
+          <div class="title">Waiting for Prompto…</div>
           <div class="sub">Start reading in the app to see your teleprompter here</div>
           <div class="url" id="conn-status">Connecting…</div>
         </div>

@@ -48,7 +48,7 @@ enum SavedRecordingsDeleteError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .photosAccessDenied:
-            "Allow full Photos access to delete Textream recordings."
+            "Allow full Photos access to delete Prompto recordings."
         case .recordingsUnavailable:
             "The selected recordings are no longer available in Photos."
         case .deletionFailed(let detail):
@@ -120,7 +120,7 @@ private final class PhotosSaveBackgroundActivity {
 
     init() {
         identifier = UIApplication.shared.beginBackgroundTask(
-            withName: "Save Textream Edit"
+            withName: "Save Prompto Edit"
         ) { [weak self] in
             Task { @MainActor in self?.end() }
         }

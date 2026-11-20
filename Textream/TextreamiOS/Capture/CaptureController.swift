@@ -58,9 +58,9 @@ enum CaptureIssue: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .cameraPermissionDenied:
-            "Camera access is turned off for Textream."
+            "Camera access is turned off for Prompto."
         case .microphonePermissionDenied:
-            "Microphone access is turned off for Textream."
+            "Microphone access is turned off for Prompto."
         case .cameraUnavailable:
             "A camera is not available on this device."
         case .microphoneUnavailable:
@@ -123,11 +123,11 @@ final class CaptureController: NSObject, AVCaptureAudioDataOutputSampleBufferDel
 
     @ObservationIgnored nonisolated let session = AVCaptureSession()
     @ObservationIgnored nonisolated private let sessionQueue = DispatchQueue(
-        label: "dev.fka.textream.ios.capture.session",
+        label: "com.pierfrancesco.prompto.ios.capture.session",
         qos: .userInitiated
     )
     @ObservationIgnored nonisolated private let sampleQueue = DispatchQueue(
-        label: "dev.fka.textream.ios.capture.samples",
+        label: "com.pierfrancesco.prompto.ios.capture.samples",
         qos: .userInitiated
     )
     @ObservationIgnored nonisolated(unsafe) private let movieOutput = AVCaptureMovieFileOutput()
@@ -765,7 +765,7 @@ final class CaptureController: NSObject, AVCaptureAudioDataOutputSampleBufferDel
 
     private func beginBackgroundTaskIfNeeded() {
         guard backgroundTaskID == .invalid else { return }
-        backgroundTaskID = UIApplication.shared.beginBackgroundTask(withName: "Finish Textream Recording") {
+        backgroundTaskID = UIApplication.shared.beginBackgroundTask(withName: "Finish Prompto Recording") {
             Task { @MainActor [weak self] in self?.endBackgroundTask() }
         }
     }

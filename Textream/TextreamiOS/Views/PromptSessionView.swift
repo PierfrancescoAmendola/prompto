@@ -548,8 +548,8 @@ struct PromptSessionView: View {
             .rotationEffect(.degrees(isSavedRecordingPlaced ? 0 : 14))
             .opacity(isSavedRecordingPlaced ? 1 : 0.15)
             .allowsHitTesting(isSavedRecordingPlaced)
-            .accessibilityLabel("Show Textream recordings")
-            .accessibilityHint("Opens videos saved by Textream in Photos")
+            .accessibilityLabel("Show Prompto recordings")
+            .accessibilityHint("Opens videos saved by Prompto in Photos")
             .accessibilityIdentifier("savedRecordingsButton")
         } else if controller.captureController.savedRecordingsStore.hasRememberedRecordings {
             Button {
@@ -559,8 +559,8 @@ struct PromptSessionView: View {
             }
             .buttonStyle(.plain)
             .disabled(controller.captureController.recordingState != .idle)
-            .accessibilityLabel("Show Textream recordings")
-            .accessibilityHint("Opens videos saved by Textream in Photos")
+            .accessibilityLabel("Show Prompto recordings")
+            .accessibilityHint("Opens videos saved by Prompto in Photos")
             .accessibilityIdentifier("savedRecordingsButton")
         } else {
             Color.clear

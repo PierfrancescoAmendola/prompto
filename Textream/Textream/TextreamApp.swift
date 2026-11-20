@@ -16,7 +16,7 @@ extension Notification.Name {
 
 class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let lifecycleLogger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "dev.fka.textream",
+        subsystem: Bundle.main.bundleIdentifier ?? "com.pierfrancesco.prompto",
         category: "AppLifecycle"
     )
 
@@ -164,7 +164,7 @@ struct TextreamApp: App {
 
         .commands {
             CommandGroup(replacing: .appInfo) {
-                Button("About Textream") {
+                Button("About Prompto") {
                     NotificationCenter.default.post(name: .openAbout, object: nil)
                 }
                 #if !APP_STORE
@@ -207,8 +207,8 @@ struct TextreamApp: App {
             }
             CommandGroup(replacing: .windowArrangement) { }
             CommandGroup(replacing: .help) {
-                Button("Textream Help") {
-                    if let url = URL(string: "https://github.com/f/textream") {
+                Button("Prompto Help") {
+                    if let url = URL(string: "https://github.com/PierfrancescoAmendola/prompto") {
                         NSWorkspace.shared.open(url)
                     }
                 }

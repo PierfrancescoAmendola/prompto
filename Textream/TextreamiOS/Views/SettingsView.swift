@@ -119,7 +119,7 @@ struct SettingsView: View {
                             .accessibilityHidden(true)
 
                         VStack(spacing: 3) {
-                            Text("Textream")
+                            Text("Prompto")
                                 .font(.title3.bold())
                             Text(TextreamAppInfo.versionLabel)
                                 .font(.caption.monospacedDigit())
@@ -135,31 +135,22 @@ struct SettingsView: View {
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .accessibilityElement(children: .combine)
-
-                    AboutLink(
-                        title: "Textream for Mac",
-                        subtitle: "Available on the Mac App Store",
-                        systemImage: "macbook",
-                        destination: TextreamAppInfo.macAppStoreURL,
-                        accessibilityHint: "Opens the Textream for Mac App Store page"
-                    )
-
                     AboutLink(
                         title: "GitHub",
                         systemImage: "chevron.left.forwardslash.chevron.right",
-                        destination: URL(string: "https://github.com/f/textream")!
+                        destination: URL(string: "https://github.com/PierfrancescoAmendola/prompto")!
                     )
 
                     AboutLink(
                         title: "Privacy",
                         systemImage: "hand.raised.fill",
-                        destination: URL(string: "https://textream.net/privacy.html")!
+                        destination: URL(string: "https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html")!
                     )
 
                     AboutLink(
                         title: "Support",
                         systemImage: "questionmark.circle.fill",
-                        destination: URL(string: "https://textream.net/support.html")!
+                        destination: URL(string: "https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/support.html")!
                     )
 
                     NavigationLink {
@@ -254,7 +245,6 @@ struct OpenDyslexicLicenseView: View {
 }
 
 enum TextreamAppInfo {
-    static let macAppStoreURL = URL(string: "https://apps.apple.com/app/textream/id6800061488")!
 
     static var versionLabel: String {
         versionLabel(from: Bundle.main.infoDictionary ?? [:])

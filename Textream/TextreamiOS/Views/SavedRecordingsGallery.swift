@@ -45,7 +45,7 @@ struct SavedRecordingsGallery: View {
                             "No Saved Recordings",
                             systemImage: "video",
                             description: Text(
-                                "Videos you record with Textream will appear here after they are saved to Photos."
+                                "Videos you record with Prompto will appear here after they are saved to Photos."
                             )
                         )
                     } else {
@@ -249,7 +249,7 @@ struct SavedRecordingsGallery: View {
         ContentUnavailableView {
             Label("Photos Access Is Off", systemImage: "photo.on.rectangle.angled")
         } description: {
-            Text("Allow Photos access to view and manage videos recorded with Textream.")
+            Text("Allow Photos access to view and manage videos recorded with Prompto.")
         } actions: {
             Button("Open Settings") { openSettings() }
                 .buttonStyle(.glassProminent)

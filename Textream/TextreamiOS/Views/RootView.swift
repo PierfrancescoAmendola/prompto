@@ -152,7 +152,7 @@ struct RootView: View {
     }
 
     private var headerTitle: some View {
-        Text("Textream")
+        Text("Prompto")
             .font(.system(size: 24, weight: .bold, design: .rounded))
     }
 
@@ -223,7 +223,7 @@ struct RootView: View {
                 .padding(2)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-            Text("Use [brackets] for stage directions. Textream displays them but skips them while following your voice.")
+            Text("Use [brackets] for stage directions. Prompto displays them but skips them while following your voice.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
