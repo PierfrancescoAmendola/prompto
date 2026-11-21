@@ -1,0 +1,1926 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "  [smile]" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "  [sorridi]"
+          }
+        }
+      }
+    },
+    "[Brackets] are shown but not read" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le [parentesi] si vedono ma non si leggono"
+          }
+        }
+      }
+    },
+    "%lld" : {
+
+    },
+    "%lld px" : {
+
+    },
+    "%lld seconds" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld secondi"
+          }
+        }
+      }
+    },
+    "%lld words · about %lld min" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld words · about %2$lld min"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld parole · circa %lld min"
+          }
+        }
+      }
+    },
+    "%lld×%lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld×%2$lld"
+          }
+        }
+      }
+    },
+    "⌘↩" : {
+
+    },
+    "1 second" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "1 secondo"
+          }
+        }
+      }
+    },
+    "A draggable window you can place anywhere. Always on top." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Una finestra trascinabile da posizionare ovunque. Sempre in primo piano."
+          }
+        }
+      }
+    },
+    "A free, open-source teleprompter that highlights your script in real-time as you speak." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un teleprompter gratuito e open source che evidenzia il copione in tempo reale mentre parli."
+          }
+        }
+      }
+    },
+    "About Prompto" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Informazioni su Prompto"
+          }
+        }
+      }
+    },
+    "Add page" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiungi pagina"
+          }
+        }
+      }
+    },
+    "Advanced" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avanzate"
+          }
+        }
+      }
+    },
+    "Ag" : {
+
+    },
+    "Amber" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ambra"
+          }
+        }
+      }
+    },
+    "Amount" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Intensità"
+          }
+        }
+      }
+    },
+    "Anchored below the notch at the top of your screen." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ancorato sotto il notch, in alto sullo schermo."
+          }
+        }
+      }
+    },
+    "App language" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua dell'app"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aspetto"
+          }
+        }
+      }
+    },
+    "Auto next page" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina successiva automatica"
+          }
+        }
+      }
+    },
+    "Auto-scrolls at a constant speed. No microphone needed." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorre a velocità costante. Il microfono non serve."
+          }
+        }
+      }
+    },
+    "Automatically advance to the next page after a countdown." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passa automaticamente alla pagina successiva dopo un conto alla rovescia."
+          }
+        }
+      }
+    },
+    "Based on Prompto by Fatih Kadir Akin · original idea by Semih Kışlar" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Basato su Prompto di Fatih Kadir Akin · idea originale di Semih Kışlar"
+          }
+        }
+      }
+    },
+    "Blue" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blu"
+          }
+        }
+      }
+    },
+    "Both" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entrambi"
+          }
+        }
+      }
+    },
+    "Bright" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alta"
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Annulla"
+          }
+        }
+      }
+    },
+    "Centered" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al centro"
+          }
+        }
+      }
+    },
+    "Check for Updates…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Controlla aggiornamenti…"
+          }
+        }
+      }
+    },
+    "Choose the language of menus, buttons and settings." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scegli la lingua di menu, pulsanti e impostazioni."
+          }
+        }
+      }
+    },
+    "Classic" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Classico"
+          }
+        }
+      }
+    },
+    "Conversion Required" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conversione necessaria"
+          }
+        }
+      }
+    },
+    "Copy link" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copia link"
+          }
+        }
+      }
+    },
+    "Countdown" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conto alla rovescia"
+          }
+        }
+      }
+    },
+    "Delete Page" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elimina pagina"
+          }
+        }
+      }
+    },
+    "Dictate" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detta"
+          }
+        }
+      }
+    },
+    "Dim" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Minima"
+          }
+        }
+      }
+    },
+    "Director" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Regia"
+          }
+        }
+      }
+    },
+    "Director Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità regia"
+          }
+        }
+      }
+    },
+    "Director Mode lets a remote person control your teleprompter script in real-time via a web browser. The editor will be disabled while active." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La modalità regia permette a una persona da remoto di controllare il copione in tempo reale da un browser. Mentre è attiva, l'editor è disabilitato."
+          }
+        }
+      }
+    },
+    "Dismiss language suggestion" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ignora suggerimento lingua"
+          }
+        }
+      }
+    },
+    "Display" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schermo"
+          }
+        }
+      }
+    },
+    "Display a running timer while the teleprompter is active." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra un timer mentre il teleprompter è attivo."
+          }
+        }
+      }
+    },
+    "Display recently recognized words while using Word Tracking." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra le ultime parole riconosciute durante il tracciamento parole."
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fine"
+          }
+        }
+      }
+    },
+    "Done!" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fatto!"
+          }
+        }
+      }
+    },
+    "Drop a .pptx here — speaker notes become pages." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina qui un .pptx: le note del relatore diventano pagine."
+          }
+        }
+      }
+    },
+    "Drop PowerPoint (.pptx) file" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trascina un file PowerPoint (.pptx)"
+          }
+        }
+      }
+    },
+    "Dyslexic" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dislessia"
+          }
+        }
+      }
+    },
+    "Edited" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modificato"
+          }
+        }
+      }
+    },
+    "Elapsed time" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tempo trascorso"
+          }
+        }
+      }
+    },
+    "Empty page" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina vuota"
+          }
+        }
+      }
+    },
+    "Enable Director Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva modalità regia"
+          }
+        }
+      }
+    },
+    "Enable remote connection" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attiva connessione remota"
+          }
+        }
+      }
+    },
+    "External display" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schermo esterno"
+          }
+        }
+      }
+    },
+    "Faster" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più veloce"
+          }
+        }
+      }
+    },
+    "Fixed Display" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schermo fisso"
+          }
+        }
+      }
+    },
+    "Flipped left-to-right. Standard for prompter mirror rigs." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ribaltato da sinistra a destra. Standard per i teleprompter a specchio."
+          }
+        }
+      }
+    },
+    "Flipped on both axes (rotated 180°)." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ribaltato su entrambi gli assi (ruotato di 180°)."
+          }
+        }
+      }
+    },
+    "Flipped top-to-bottom." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ribaltato dall'alto in basso."
+          }
+        }
+      }
+    },
+    "Floating Window" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Finestra mobile"
+          }
+        }
+      }
+    },
+    "Follow cursor" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segui il cursore"
+          }
+        }
+      }
+    },
+    "Follow Mouse" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segui il mouse"
+          }
+        }
+      }
+    },
+    "Font" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carattere"
+          }
+        }
+      }
+    },
+    "For Keynote or Google Slides,\nexport as PPTX first." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Per Keynote o Presentazioni Google,\nesporta prima in PPTX."
+          }
+        }
+      }
+    },
+    "Fullscreen" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schermo intero"
+          }
+        }
+      }
+    },
+    "Fullscreen teleprompter on the selected display." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teleprompter a schermo intero sullo schermo selezionato."
+          }
+        }
+      }
+    },
+    "Fullscreen teleprompter on the selected display. Press Esc to stop." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teleprompter a schermo intero sullo schermo selezionato. Premi Esc per fermarlo."
+          }
+        }
+      }
+    },
+    "GitHub" : {
+
+    },
+    "Glass effect" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Effetto vetro"
+          }
+        }
+      }
+    },
+    "Green" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verde"
+          }
+        }
+      }
+    },
+    "Guidance" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Guida"
+          }
+        }
+      }
+    },
+    "Guidance settings" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni guida"
+          }
+        }
+      }
+    },
+    "Height" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altezza"
+          }
+        }
+      }
+    },
+    "here this " : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "qui questa "
+          }
+        }
+      }
+    },
+    "Hide from screen sharing" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nascondi dalla condivisione schermo"
+          }
+        }
+      }
+    },
+    "Hide the overlay from screen recordings and video calls." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nasconde il teleprompter da registrazioni dello schermo e videochiamate."
+          }
+        }
+      }
+    },
+    "Highlight color" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colore evidenziazione"
+          }
+        }
+      }
+    },
+    "Horizontal" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Orizzontale"
+          }
+        }
+      }
+    },
+    "Horizontally flipped for use with a prompter mirror rig." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ribaltato in orizzontale per l'uso con un teleprompter a specchio."
+          }
+        }
+      }
+    },
+    "How visible [bracketed directions] are while you read." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quanto sono visibili le [indicazioni tra parentesi] mentre leggi."
+          }
+        }
+      }
+    },
+    "Import Error" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Errore di importazione"
+          }
+        }
+      }
+    },
+    "Import slides" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Importa slide"
+          }
+        }
+      }
+    },
+    "Input" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ingresso"
+          }
+        }
+      }
+    },
+    "Instant" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Subito"
+          }
+        }
+      }
+    },
+    "Jump to page" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vai alla pagina"
+          }
+        }
+      }
+    },
+    "Keep screen awake" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tieni lo schermo acceso"
+          }
+        }
+      }
+    },
+    "Keynote files can't be imported directly. Please export your Keynote presentation as PowerPoint (.pptx) first, then drop the exported file here." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "I file Keynote non si possono importare direttamente. Esporta prima la presentazione Keynote in PowerPoint (.pptx), poi trascina qui il file esportato."
+          }
+        }
+      }
+    },
+    "L" : {
+
+    },
+    "Language" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua"
+          }
+        }
+      }
+    },
+    "Last spoken words" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ultime parole pronunciate"
+          }
+        }
+      }
+    },
+    "Less transparent" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Meno trasparente"
+          }
+        }
+      }
+    },
+    "Let's begin with a question." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Iniziamo con una domanda."
+          }
+        }
+      }
+    },
+    "Listening mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità di ascolto"
+          }
+        }
+      }
+    },
+    "Low" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bassa"
+          }
+        }
+      }
+    },
+    "M" : {
+
+    },
+    "Made by Pierfrancesco Amendola" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Creato da Pierfrancesco Amendola"
+          }
+        }
+      }
+    },
+    "Makes the overlay see-through so desktop content shows through." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rende il teleprompter trasparente così si vede la scrivania sotto."
+          }
+        }
+      }
+    },
+    "Medium" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Media"
+          }
+        }
+      }
+    },
+    "Microphone" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microfono"
+          }
+        }
+      }
+    },
+    "Microphone Unavailable" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Microfono non disponibile"
+          }
+        }
+      }
+    },
+    "Mirror" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Specchio"
+          }
+        }
+      }
+    },
+    "Mirror axis" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Asse dello specchio"
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modalità"
+          }
+        }
+      }
+    },
+    "Mono" : {
+
+    },
+    "More transparent" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più trasparente"
+          }
+        }
+      }
+    },
+    "morning." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "mattina."
+          }
+        }
+      }
+    },
+    "Near Top" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In alto"
+          }
+        }
+      }
+    },
+    "Near Top keeps the previous line visible above the active line." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In alto mantiene visibile la riga precedente sopra quella attiva."
+          }
+        }
+      }
+    },
+    "Next Page" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina successiva"
+          }
+        }
+      }
+    },
+    "No external display output." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nessuna uscita su schermo esterno."
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Disattivato"
+          }
+        }
+      }
+    },
+    "OK" : {
+
+    },
+    "Opacity" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opacità"
+          }
+        }
+      }
+    },
+    "Open File or Presentation…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri file o presentazione…"
+          }
+        }
+      }
+    },
+    "Open on a device on the same Wi-Fi" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri su un dispositivo nella stessa rete Wi-Fi"
+          }
+        }
+      }
+    },
+    "Open script" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri copione"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri impostazioni"
+          }
+        }
+      }
+    },
+    "Options" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Opzioni"
+          }
+        }
+      }
+    },
+    "Orange" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arancione"
+          }
+        }
+      }
+    },
+    "Page %lld of %lld" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Page %1$lld of %2$lld"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagina %lld di %lld"
+          }
+        }
+      }
+    },
+    "Pages" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pagine"
+          }
+        }
+      }
+    },
+    "Pagination" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impaginazione"
+          }
+        }
+      }
+    },
+    "Paragraph dividers" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separatori di paragrafo"
+          }
+        }
+      }
+    },
+    "Pink" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rosa"
+          }
+        }
+      }
+    },
+    "Pinned to Notch" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fisso sul notch"
+          }
+        }
+      }
+    },
+    "Port" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Porta"
+          }
+        }
+      }
+    },
+    "Press Esc to stop the teleprompter." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Premi Esc per fermare il teleprompter."
+          }
+        }
+      }
+    },
+    "Prevent display and system sleep while the teleprompter is active." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impedisce lo stop di schermo e sistema mentre il teleprompter è attivo."
+          }
+        }
+      }
+    },
+    "Preview" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Anteprima"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+
+    },
+    "Prompter size" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensioni del prompter"
+          }
+        }
+      }
+    },
+    "Prompto" : {
+
+    },
+    "Prompto Help" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aiuto di Prompto"
+          }
+        }
+      }
+    },
+    "Prompto needs to restart to switch language." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prompto deve riavviarsi per cambiare lingua."
+          }
+        }
+      }
+    },
+    "Prompto Settings" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni di Prompto"
+          }
+        }
+      }
+    },
+    "QR code for %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Codice QR per %@"
+          }
+        }
+      }
+    },
+    "Reading" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura"
+          }
+        }
+      }
+    },
+    "Reading from director…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lettura dalla regia…"
+          }
+        }
+      }
+    },
+    "Reading position" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posizione di lettura"
+          }
+        }
+      }
+    },
+    "Refresh" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aggiorna"
+          }
+        }
+      }
+    },
+    "Remote viewer" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visualizzatore remoto"
+          }
+        }
+      }
+    },
+    "Reset" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina"
+          }
+        }
+      }
+    },
+    "Reset All Settings?" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristinare tutte le impostazioni?"
+          }
+        }
+      }
+    },
+    "Restart" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riavvia"
+          }
+        }
+      }
+    },
+    "Restart now" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Riavvia ora"
+          }
+        }
+      }
+    },
+    "Restart required after change" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dopo la modifica serve il riavvio"
+          }
+        }
+      }
+    },
+    "Restore defaults…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ripristina predefiniti…"
+          }
+        }
+      }
+    },
+    "S" : {
+
+    },
+    "Sans" : {
+
+    },
+    "Save" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva"
+          }
+        }
+      }
+    },
+    "Save As…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salva con nome…"
+          }
+        }
+      }
+    },
+    "Scan the QR code or open the URL with your iPhone, Android or TV browser on the same Wi-Fi network." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scansiona il codice QR o apri l'indirizzo dal browser di iPhone, Android o TV nella stessa rete Wi-Fi."
+          }
+        }
+      }
+    },
+    "Scroll speed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocità di scorrimento"
+          }
+        }
+      }
+    },
+    "Scrolls while you speak, pauses when you're silent." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scorre mentre parli, si ferma quando taci."
+          }
+        }
+      }
+    },
+    "Separate source line breaks with extra space and three centered dots." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Separa gli a capo del testo con spazio extra e tre punti centrati."
+          }
+        }
+      }
+    },
+    "Serif" : {
+
+    },
+    "Settings" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni"
+          }
+        }
+      }
+    },
+    "Settings…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impostazioni…"
+          }
+        }
+      }
+    },
+    "Show the teleprompter on an external display or Sidecar iPad." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostra il teleprompter su uno schermo esterno o su un iPad con Sidecar."
+          }
+        }
+      }
+    },
+    "Slower" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Più lento"
+          }
+        }
+      }
+    },
+    "Speech is currently set to %@." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il riconoscimento vocale è impostato su %@."
+          }
+        }
+      }
+    },
+    "Speech language" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lingua del parlato"
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocità"
+          }
+        }
+      }
+    },
+    "Stage cue brightness" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Luminosità indicazioni di scena"
+          }
+        }
+      }
+    },
+    "Stage cue color" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Colore indicazioni di scena"
+          }
+        }
+      }
+    },
+    "Start prompter" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia prompter"
+          }
+        }
+      }
+    },
+    "Start Prompter" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avvia prompter"
+          }
+        }
+      }
+    },
+    "Stop dictation" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferma dettatura"
+          }
+        }
+      }
+    },
+    "Stop prompter" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ferma prompter"
+          }
+        }
+      }
+    },
+    "Switch speech recognition to %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Passa il riconoscimento vocale a %@"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sistema"
+          }
+        }
+      }
+    },
+    "System Default" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Predefinito di sistema"
+          }
+        }
+      }
+    },
+    "Tap a page to jump" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tocca una pagina per andarci"
+          }
+        }
+      }
+    },
+    "Target display" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schermo di destinazione"
+          }
+        }
+      }
+    },
+    "Teleprompter" : {
+
+    },
+    "Text size" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dimensione testo"
+          }
+        }
+      }
+    },
+    "Thank you all for being" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grazie a tutti di essere"
+          }
+        }
+      }
+    },
+    "The notch moves to whichever display your mouse is on." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il notch si sposta sullo schermo dove si trova il mouse."
+          }
+        }
+      }
+    },
+    "The notch stays on the selected display." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il notch resta sullo schermo selezionato."
+          }
+        }
+      }
+    },
+    "The window follows your cursor and sticks to its bottom-right." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La finestra segue il cursore e resta in basso a destra."
+          }
+        }
+      }
+    },
+    "This text looks like %@." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Questo testo sembra in %@."
+          }
+        }
+      }
+    },
+    "This will restore all settings to their defaults." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tutte le impostazioni torneranno ai valori predefiniti."
+          }
+        }
+      }
+    },
+    "Tracks each word you say and highlights it in real time." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segue ogni parola che dici e la evidenzia in tempo reale."
+          }
+        }
+      }
+    },
+    "Transparency" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trasparenza"
+          }
+        }
+      }
+    },
+    "Unsupported file. Drop a PowerPoint (.pptx) file." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "File non supportato. Trascina un file PowerPoint (.pptx)."
+          }
+        }
+      }
+    },
+    "Use %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa %@"
+          }
+        }
+      }
+    },
+    "Uses ports %@ (HTTP) and %@ (WebSocket)." : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Uses ports %1$@ (HTTP) and %2$@ (WebSocket)."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usa le porte %@ (HTTP) e %@ (WebSocket)."
+          }
+        }
+      }
+    },
+    "Version %@" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Versione %@"
+          }
+        }
+      }
+    },
+    "Vertical" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verticale"
+          }
+        }
+      }
+    },
+    "Voice-Activated" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Attivato dalla voce"
+          }
+        }
+      }
+    },
+    "Waiting for director to send script…" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In attesa che la regia invii il copione…"
+          }
+        }
+      }
+    },
+    "Welcome to Prompto! This is your personal teleprompter that sits right below your MacBook's notch. [smile]\n\nAs you read aloud, the text will highlight in real-time, following your voice. The speech recognition matches your words and keeps track of your progress. [pause]\n\nYou can pause at any time, go back and re-read sections, and the highlighting will follow along. When you finish reading all the text, the overlay will automatically close with a smooth animation. [nod]\n\nTry reading this passage out loud to see how the highlighting works. The waveform at the bottom shows your voice activity, and you'll see the last few words you spoke displayed next to it.\n\nHappy presenting! [wave]" : {
+      "comment" : "Sample script shown on first launch",
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Benvenuto in Prompto! Questo è il tuo teleprompter personale, proprio sotto il notch del MacBook. [sorridi]\n\nMentre leggi ad alta voce, il testo si evidenzia in tempo reale seguendo la tua voce. Il riconoscimento vocale abbina le tue parole e tiene traccia dei tuoi progressi. [pausa]\n\nPuoi fermarti quando vuoi, tornare indietro e rileggere: l'evidenziazione ti seguirà. Quando finisci di leggere tutto il testo, il teleprompter si chiude da solo con un'animazione fluida. [annuisci]\n\nProva a leggere questo brano ad alta voce per vedere come funziona l'evidenziazione. La forma d'onda in basso mostra l'attività della tua voce, e accanto vedrai le ultime parole che hai detto.\n\nBuona presentazione! [saluta]"
+          }
+        }
+      }
+    },
+    "While reading" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Durante la lettura"
+          }
+        }
+      }
+    },
+    "White" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bianco"
+          }
+        }
+      }
+    },
+    "Width" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Larghezza"
+          }
+        }
+      }
+    },
+    "Word Tracking" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tracciamento parole"
+          }
+        }
+      }
+    },
+    "Word tracking is forced when the director starts reading." : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il tracciamento parole viene forzato quando la regia inizia la lettura."
+          }
+        }
+      }
+    },
+    "XL" : {
+
+    },
+    "XS" : {
+
+    },
+    "Yellow" : {
+      "localizations" : {
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Giallo"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

@@ -1,9 +1,9 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-# Updates only the build configurations belonging to the macOS Textream target.
+# Updates only the build configurations belonging to the macOS Prompto target.
 # Keeping this scoped prevents a macOS release tag from changing the independent
-# marketing version of the TextreamiOS app and its test bundle.
+# marketing version of the PromptoiOS app and its test bundle.
 
 version = ARGV.fetch(0) do
   abort "Usage: #{$PROGRAM_NAME} <version> [project.pbxproj]"
@@ -14,7 +14,7 @@ unless version.match?(/\A\d+(?:\.\d+){0,2}\z/)
 end
 
 project_path = ARGV[1] || File.expand_path(
-  "../Textream/Textream.xcodeproj/project.pbxproj",
+  "../Prompto/Prompto.xcodeproj/project.pbxproj",
   __dir__
 )
 source = File.binread(project_path)
@@ -23,12 +23,12 @@ native_targets = source[/\/\* Begin PBXNativeTarget section \*\/.*?\/\* End PBXN
 abort "PBXNativeTarget section not found" unless native_targets
 
 target = native_targets.match(
-  /^\s*[0-9A-F]+ \/\* Textream \*\/ = \{(?<body>.*?)^\s*\};/m
+  /^\s*[0-9A-F]+ \/\* Prompto \*\/ = \{(?<body>.*?)^\s*\};/m
 )
-abort 'macOS target "Textream" not found' unless target
+abort 'macOS target "Prompto" not found' unless target
 
 configuration_list_id = target[:body][
-  /buildConfigurationList = ([0-9A-F]+) \/\* Build configuration list for PBXNativeTarget "Textream" \*\//,
+  /buildConfigurationList = ([0-9A-F]+) \/\* Build configuration list for PBXNativeTarget "Prompto" \*\//,
   1
 ]
 abort "macOS target configuration list not found" unless configuration_list_id
@@ -70,4 +70,4 @@ configuration_ids.each do |configuration_id|
 end
 
 File.binwrite(project_path, updated)
-puts "Set macOS Textream marketing version to #{version} in #{configuration_ids.length} configurations."
+puts "Set macOS Prompto marketing version to #{version} in #{configuration_ids.length} configurations."

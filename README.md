@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Textream/Textream/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" height="128" alt="Textream icon">
+  <img src="Prompto/Prompto/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" height="128" alt="Prompto icon">
 </p>
 
-<h1 align="center">Textream</h1>
+<h1 align="center">Prompto</h1>
 
 <p align="center">
   <strong>A free teleprompter for Mac, iPhone, and iPad.</strong>
@@ -17,20 +17,20 @@
 </p>
 
 <p align="center">
-  <img src="docs/video.gif" width="600" alt="Textream demo">
+  <img src="docs/video.gif" width="600" alt="Prompto demo">
 </p>
 
 ---
 
-## What is Textream?
+## What is Prompto?
 
-Textream is a free, open-source teleprompter that guides you through your script with three modes: **word tracking** (highlights each word as you say it), **classic** (constant-speed auto-scroll), and **voice-activated** (scrolls while you speak, pauses when you're silent). The Mac app displays your text in a sleek **Dynamic Island-style overlay**, a **draggable floating window**, or **fullscreen on a Sidecar iPad**. The iPhone and iPad app adds near-camera reading and presenter-only camera recording.
+Prompto is a free, open-source teleprompter that guides you through your script with three modes: **word tracking** (highlights each word as you say it), **classic** (constant-speed auto-scroll), and **voice-activated** (scrolls while you speak, pauses when you're silent). The Mac app displays your text in a sleek **Dynamic Island-style overlay**, a **draggable floating window**, or **fullscreen on a Sidecar iPad**. The iPhone and iPad app adds near-camera reading and presenter-only camera recording.
 
 Paste your script, hit play, and start speaking. When you're done, the overlay closes automatically.
 
 ## Download
 
-**[Download Textream from the App Store](https://apps.apple.com/app/textream/id6800061488)** for Mac, iPhone, and iPad.
+**[Download Prompto from the App Store](https://apps.apple.com/app/textream/id6800061488)** for Mac, iPhone, and iPad.
 
 Or **[download the latest .dmg from GitHub Releases](https://github.com/f/textream/releases/latest)**.
 
@@ -44,7 +44,7 @@ brew install textream
 
 ## iOS 26 Companion
 
-The Textream companion for iPhone and iPad is part of the same universal App Store listing as the Mac app.
+The Prompto companion for iPhone and iPad is part of the same universal App Store listing as the Mac app.
 
 - **Portrait and landscape** — A fullscreen teleprompter layout adapts to both orientations.
 - **Mirror mode for teleprompter glass** — Read mode can flip the prompt horizontally, vertically, or on both axes whenever the device is in landscape. The prompt controls stay readable, and a compact ↔ button opens live mirror, position, text-size, speed, and playback-control settings.
@@ -52,7 +52,7 @@ The Textream companion for iPhone and iPad is part of the same universal App Sto
 - **The same three guidance modes** — Word Tracking, Classic auto-scroll, and Voice-Activated scrolling use the same behavior as the Mac app.
 - **Optional camera while reading** — Read mode works as a distraction-free teleprompter, or you can show and hide the camera behind the prompt.
 - **Selfie video recording** — Record mode captures camera video and microphone audio, starts with the front camera, and lets you switch between front and back cameras before recording.
-- **Saved to Photos** — Completed recordings are added to Photos and appear in an adaptive Textream recordings gallery, where you can play, select, and delete them. If a save fails, Textream keeps a pending local copy and offers retry or discard controls in the current or next Record session.
+- **Saved to Photos** — Completed recordings are added to Photos and appear in an adaptive Prompto recordings gallery, where you can play, select, and delete them. If a save fails, Prompto keeps a pending local copy and offers retry or discard controls in the current or next Record session.
 - **Presenter-only prompt** — The translucent scrolling prompt is visible on screen while you record, but it is not burned into the saved video.
 - **Matching fonts** — Sans, Serif, Mono, and OpenDyslexic are available on both platforms.
 - **Liquid Glass** — Controls use the native iOS 26 Liquid Glass appearance.
@@ -129,7 +129,7 @@ View your teleprompter on **any device** — phone, tablet, or another computer 
 - **Mirror mode (per device)** — Tap **Mirror** in the remote view to flip the prompt horizontally for teleprompter glass. The choice is remembered on that device, and `?mirror=1` or `?mirror=0` in the URL presets it.
 - **No app needed** — Works in any modern browser. No installation required on the remote device.
 - **Configurable port** — Default port 7373, adjustable in advanced settings.
-- **Direct local connection** — Textream does not relay Remote Connection traffic through a developer server. Enable it only on a local network and with devices you trust.
+- **Direct local connection** — Prompto does not relay Remote Connection traffic through a developer server. Enable it only on a local network and with devices you trust.
 
 ### Director Mode
 
@@ -156,13 +156,13 @@ Let someone else control your teleprompter remotely. A director can write, edit,
 - **Tap to jump** — Tap any word in the overlay to jump the tracker to that position.
 - **Pause & resume** — Go off-script, take a break, come back. The tracker picks up where you left off.
 - **Mute / unmute** — Toggle the microphone on or off from the overlay in any mode.
-- **Private by design** — No accounts, ads, analytics, or Textream-operated cloud service. Scripts and settings stay under your control. In Word Tracking mode, macOS speech recognition may send microphone audio to Apple for processing; see the [privacy policy](https://textream.net/privacy.html).
-- **Auto update checker** — Checks GitHub Releases for new versions on launch and from the Textream menu.
+- **Private by design** — No accounts, ads, analytics, or Prompto-operated cloud service. Scripts and settings stay under your control. In Word Tracking mode, macOS speech recognition may send microphone audio to Apple for processing; see the [privacy policy](https://textream.net/privacy.html).
+- **Auto update checker** — Checks GitHub Releases for new versions on launch and from the Prompto menu.
 - **Open source** — MIT licensed. Contributions welcome.
 
 ## Who it's for
 
-| Use case | How Textream helps |
+| Use case | How Prompto helps |
 |---|---|
 | **Streamers** | Read sponsor segments, announcements, and talking points without looking away from the camera. |
 | **Interviewers** | Keep your questions visible while maintaining natural eye contact with your guest. |
@@ -195,23 +195,23 @@ The macOS target uses Swift 5 language mode. The new iOS target uses Swift 6 wit
 ### Build
 
 ```bash
-git clone https://github.com/f/textream.git
-cd textream/Textream
-open Textream.xcodeproj
+git clone https://github.com/PierfrancescoAmendola/prompto.git
+cd prompto/Prompto
+open Prompto.xcodeproj
 ```
 
-Choose the **Textream** scheme for macOS or **TextreamiOS** for iOS, select a compatible destination, then build and run with ⌘R in Xcode. The **TextreamiOS** scheme also includes the iOS unit tests.
+Choose the **Prompto** scheme for macOS or **PromptoiOS** for iOS, select a compatible destination, then build and run with ⌘R in Xcode. The **PromptoiOS** scheme also includes the iOS unit tests.
 
 ### Install on an iPhone or iPad with Xcode
 
 You can install and try the development build on your own device with [a personal Apple Account](https://developer.apple.com/documentation/xcode/running-your-app-on-simulated-or-physical-devices); a paid Apple Developer Program membership is not required for local testing.
 
-1. Install Xcode 26 or later, clone this repository, and open `Textream/Textream.xcodeproj`.
+1. Install Xcode 26 or later, clone this repository, and open `Prompto/Prompto.xcodeproj`.
 2. In **Xcode → Settings → Accounts**, add your Apple Account.
 3. Connect your unlocked iPhone or iPad to the Mac. Trust the computer if the device asks, then wait for it to appear in Xcode's run-destination menu.
-4. Select the **Textream** project, select the **TextreamiOS** target, and open **Signing & Capabilities**.
-5. Leave **Automatically manage signing** enabled and choose your personal team. If Xcode reports that `dev.fka.textream` is unavailable, change the bundle identifier to a unique value such as `com.yourname.textream.dev`.
-6. Select the **TextreamiOS** scheme and your connected device in the Xcode toolbar, then press **⌘R** or choose **Product → Run**.
+4. Select the **Prompto** project, select the **PromptoiOS** target, and open **Signing & Capabilities**.
+5. Leave **Automatically manage signing** enabled and choose your personal team. If Xcode reports that `com.pierfrancesco.prompto` is unavailable, change the bundle identifier to a unique value such as `com.yourname.prompto.dev`.
+6. Select the **PromptoiOS** scheme and your connected device in the Xcode toolbar, then press **⌘R** or choose **Product → Run**.
 7. If prompted, enable [**Developer Mode**](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) on the device in **Settings → Privacy & Security → Developer Mode**, restart the device, confirm Developer Mode after restart, and run the app from Xcode again.
 8. Accept the camera, microphone, speech-recognition, and Photos permissions only for the features you want to test.
 
@@ -224,13 +224,13 @@ Run the iOS test suite with **Product → Test** or **⌘U**. Camera capture, mi
 ### Project structure
 
 ```
-Textream/
-├── Textream.xcodeproj
+Prompto/
+├── Prompto.xcodeproj
 ├── Info.plist
-├── Textream/                         # macOS app
-│   ├── TextreamApp.swift              # App entry point, deep link handling
+├── Prompto/                         # macOS app
+│   ├── PromptoApp.swift              # App entry point, deep link handling
 │   ├── ContentView.swift              # Main text editor UI + About view
-│   ├── TextreamService.swift          # Service layer, URL scheme handling
+│   ├── PromptoService.swift          # Service layer, URL scheme handling
 │   ├── SpeechRecognizer.swift         # macOS speech recognition integration
 │   ├── NotchOverlayController.swift   # Dynamic Island + floating overlay
 │   ├── ExternalDisplayController.swift # Sidecar / external display output
@@ -242,21 +242,21 @@ Textream/
 │   ├── PresentationNotesExtractor.swift # PPTX presenter notes extraction
 │   ├── UpdateChecker.swift            # GitHub release update checker
 │   └── Assets.xcassets/               # macOS app icon and colors
-├── TextreamiOS-Info.plist             # iOS permissions and orientations
-├── TextreamiOS/                       # iOS app, capture, speech, models, and views
+├── PromptoiOS-Info.plist             # iOS permissions and orientations
+├── PromptoiOS/                       # iOS app, capture, speech, models, and views
 │   └── Resources/                     # iOS assets and OpenDyslexic font
-└── TextreamiOSTests/                  # iOS prompt and matching tests
+└── PromptoiOSTests/                  # iOS prompt and matching tests
 ```
 
 ## URL Scheme
 
-Textream supports the `textream://` URL scheme for launching directly into the overlay:
+Prompto supports the `prompto://` URL scheme for launching directly into the overlay:
 
 ```
-textream://read?text=Hello%20world
+prompto://read?text=Hello%20world
 ```
 
-It also registers as a macOS Service, so you can select text in any app and send it to Textream via the Services menu.
+It also registers as a macOS Service, so you can select text in any app and send it to Prompto via the Services menu.
 
 ## Director Mode API
 
@@ -314,7 +314,7 @@ Replaces the current text, starts word tracking, and opens the teleprompter over
 }
 ```
 
-Updates the full script text while preserving the confirmed read position. Set `readCharCount` to the latest `highlightedCharCount` received from Textream; do not calculate this offset independently. Textream clamps it to the Mac’s recognized count and the new script length. Keep the prefix before that offset unchanged and edit only unread text after it.
+Updates the full script text while preserving the confirmed read position. Set `readCharCount` to the latest `highlightedCharCount` received from Prompto; do not calculate this offset independently. Prompto clamps it to the Mac’s recognized count and the new script length. Keep the prefix before that offset unchanged and edit only unread text after it.
 
 #### `stop` — Stop the teleprompter
 

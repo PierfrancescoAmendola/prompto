@@ -1,0 +1,1019 @@
+//
+//  ContentView.swift
+//  Prompto
+//
+//  Created by Fatih Kadir Akın on 8.02.2026.
+//
+
+import SwiftUI
+import UniformTypeIdentifiers
+import CoreImage.CIFilterBuiltins
+
+struct ContentView: View {
+    @ObservedObject private var service = PromptoService.shared
+    @State private var isRunning = false
+    @State private var dictation = DictationManager()
+    @State private var dictationHighlightRange: NSRange? = nil
+    @State private var dictationCaretPosition: Int? = nil
+    @State private var editorCaretPosition: Int = 0
+    @State private var isDroppingPresentation = false
+    @State private var dropError: String?
+    @State private var dropAlertTitle: String = String(localized: "Import Error")
+    @State private var showSettings = false
+    @Environment(\.openWindow) private var openWindow
+    @State private var showAbout = false
+    @State private var languageSuggestion: SpeechLanguageSuggestion?
+    @State private var ignoredLanguageIdentifier: String?
+    @State private var languageDetectionTask: Task<Void, Never>?
+    @FocusState private var isTextFocused: Bool
+
+    private let defaultText = String(localized: """
+Welcome to Prompto! This is your personal teleprompter that sits right below your MacBook's notch. [smile]
+
+As you read aloud, the text will highlight in real-time, following your voice. The speech recognition matches your words and keeps track of your progress. [pause]
+
+You can pause at any time, go back and re-read sections, and the highlighting will follow along. When you finish reading all the text, the overlay will automatically close with a smooth animation. [nod]
+
+Try reading this passage out loud to see how the highlighting works. The waveform at the bottom shows your voice activity, and you'll see the last few words you spoke displayed next to it.
+
+Happy presenting! [wave]
+""", comment: "Sample script shown on first launch")
+
+    private var languageLabel: String {
+        let locale = NotchSettings.shared.speechLocale
+        return Locale.current.localizedString(forIdentifier: locale)
+            ?? locale
+    }
+
+    private var currentText: Binding<String> {
+        Binding(
+            get: {
+                guard service.currentPageIndex < service.pages.count else { return "" }
+                return service.pages[service.currentPageIndex]
+            },
+            set: { newValue in
+                guard service.currentPageIndex < service.pages.count else { return }
+                service.pages[service.currentPageIndex] = newValue
+            }
+        )
+    }
+
+    private var hasAnyContent: Bool {
+        service.pages.contains { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }
+    }
+
+    private var isRecording: Bool {
+        dictation.isRecording || dictation.isStarting
+    }
+
+    private func scheduleLanguageDetection(for text: String) {
+        languageDetectionTask?.cancel()
+        languageSuggestion = nil
+        let pageIndex = service.currentPageIndex
+        let localeIdentifier = NotchSettings.shared.speechLocale
+
+        languageDetectionTask = Task { @MainActor in
+            do {
+                try await Task.sleep(nanoseconds: 2_500_000_000)
+            } catch {
+                return
+            }
+            guard !Task.isCancelled,
+                  service.currentPageIndex == pageIndex,
+                  service.currentPageText == text,
+                  NotchSettings.shared.speechLocale == localeIdentifier else { return }
+
+            let suggestion = SpeechLanguageDetector.suggestion(
+                for: text,
+                currentLocaleIdentifier: localeIdentifier
+            )
+            guard !Task.isCancelled,
+                  suggestion?.detectedLanguageIdentifier != ignoredLanguageIdentifier else { return }
+            withAnimation(.easeInOut(duration: 0.2)) {
+                languageSuggestion = suggestion
+            }
+        }
+    }
+
+    private func languageSuggestionBanner(_ suggestion: SpeechLanguageSuggestion) -> some View {
+        HStack(spacing: 10) {
+            Image(systemName: "character.bubble.fill")
+                .foregroundStyle(Color.accentColor)
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("This text looks like \(suggestion.languageName).")
+                    .font(.system(size: 12, weight: .semibold))
+                Text("Speech is currently set to \(languageLabel).")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+            }
+
+            Spacer(minLength: 8)
+
+            Button("Use \(suggestion.languageName)") {
+                if isRecording {
+                    stopRecording()
+                }
+                ignoredLanguageIdentifier = nil
+                languageSuggestion = nil
+                NotchSettings.shared.speechLocale = suggestion.localeIdentifier
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
+            .help("Switch speech recognition to \(suggestion.localeName)")
+
+            Button {
+                ignoredLanguageIdentifier = suggestion.detectedLanguageIdentifier
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    languageSuggestion = nil
+                }
+            } label: {
+                Image(systemName: "xmark")
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(.secondary)
+            .help("Dismiss language suggestion")
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
+        .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 10))
+        .overlay {
+            RoundedRectangle(cornerRadius: 10)
+                .stroke(Color.accentColor.opacity(0.2))
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 8)
+    }
+
+    @ViewBuilder
+    private var waveformPill: some View {
+        let pill = AudioWaveformView(levels: dictation.audioLevels, color: .red)
+            .frame(height: 34)
+            .frame(maxWidth: 240)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 8)
+
+        #if compiler(>=6.2)
+        if #available(macOS 26.0, *) {
+            pill
+                .glassEffect(in: .capsule)
+        } else {
+            pill
+                .background(.ultraThinMaterial, in: Capsule())
+                .shadow(color: .black.opacity(0.15), radius: 12, y: 4)
+        }
+        #else
+        pill
+            .background(.ultraThinMaterial, in: Capsule())
+            .shadow(color: .black.opacity(0.15), radius: 12, y: 4)
+        #endif
+    }
+
+    @State private var highlightClearTimer: Timer?
+
+    // Segment tracking: each recognition session is a "segment"
+    @State private var segmentStart: Int = 0
+    @State private var segmentLength: Int = 0
+    @State private var segmentNeedsSeparator: Bool = false
+    // How many chars of the raw recognition result to skip (already committed before cursor move)
+    @State private var spokenSkipOffset: Int = 0
+    @State private var lastRawSpokenLength: Int = 0
+
+    private func beginNewSegment() {
+        let pageIndex = service.currentPageIndex
+        guard pageIndex < service.pages.count else { return }
+        let text = service.pages[pageIndex]
+        let caret = min(editorCaretPosition, text.count)
+
+        // Skip everything already recognized up to this point
+        spokenSkipOffset = lastRawSpokenLength
+
+        // Check if we need a space before the new segment
+        let charBefore = caret > 0 ? text[text.index(text.startIndex, offsetBy: caret - 1)] : "\n"
+        segmentNeedsSeparator = !(charBefore == " " || charBefore == "\n" || caret == 0)
+        segmentStart = caret
+        segmentLength = 0
+    }
+
+    private func startRecording() {
+        lastRawSpokenLength = 0
+        spokenSkipOffset = 0
+        beginNewSegment()
+
+        dictation.onNewSegment = { [self] in
+            // Recognition restarted — raw counter resets to 0
+            lastRawSpokenLength = 0
+            spokenSkipOffset = 0
+            beginNewSegment()
+        }
+
+        dictation.onTextUpdate = { [self] spokenText in
+            lastRawSpokenLength = spokenText.count
+
+            // Only use the portion after the skip offset
+            let effectiveText: String
+            if spokenSkipOffset < spokenText.count {
+                effectiveText = String(spokenText.suffix(spokenText.count - spokenSkipOffset))
+            } else {
+                effectiveText = ""
+            }
+            guard !effectiveText.isEmpty else { return }
+
+            let pageIndex = service.currentPageIndex
+            guard pageIndex < service.pages.count else { return }
+            var text = service.pages[pageIndex]
+
+            // Remove the old segment text
+            let safeStart = min(segmentStart, text.count)
+            let removeStart = text.index(text.startIndex, offsetBy: safeStart)
+            let safeLen = min(segmentLength, text.count - safeStart)
+            let removeEnd = text.index(removeStart, offsetBy: safeLen)
+            text.removeSubrange(removeStart..<removeEnd)
+
+            // Build the new segment content
+            let sep = segmentNeedsSeparator ? " " : ""
+            let newSegment = sep + effectiveText
+            text.insert(contentsOf: newSegment, at: text.index(text.startIndex, offsetBy: min(segmentStart, text.count)))
+
+            let prevLen = segmentLength
+            segmentLength = newSegment.count
+            service.pages[pageIndex] = text
+
+            // Highlight only the newly added characters
+            let newChars = segmentLength - prevLen
+            if newChars > 0 {
+                let highlightStart = segmentStart + prevLen
+                dictationHighlightRange = NSRange(location: highlightStart, length: newChars)
+            }
+
+            // Move caret to end of segment
+            dictationCaretPosition = segmentStart + segmentLength
+
+            // Clear highlight after 1s of silence
+            highlightClearTimer?.invalidate()
+            highlightClearTimer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: false) { _ in
+                DispatchQueue.main.async {
+                    dictationHighlightRange = nil
+                }
+            }
+        }
+        dictation.start()
+    }
+
+    private func stopRecording() {
+        highlightClearTimer?.invalidate()
+        highlightClearTimer = nil
+        dictationHighlightRange = nil
+        dictation.stop()
+        dictation.onTextUpdate = nil
+        dictation.onNewSegment = nil
+    }
+
+    private var scriptWordCount: Int {
+        let pattern = try? NSRegularExpression(pattern: "\\[[^\\]]*\\]")
+        return service.pages.reduce(0) { total, page in
+            let range = NSRange(page.startIndex..., in: page)
+            let spoken = pattern?.stringByReplacingMatches(in: page, range: range, withTemplate: " ") ?? page
+            return total + spoken.split(whereSeparator: { $0.isWhitespace }).count
+        }
+    }
+
+    private var scriptStats: String {
+        let words = scriptWordCount
+        let minutes = max(1, Int((Double(words) / 150).rounded()))
+        return String(localized: "\(words) words · about \(minutes) min")
+    }
+
+    private var listeningLabel: String {
+        let mode = NotchSettings.shared.listeningMode
+        return mode == .wordTracking ? "\(mode.label) · \(languageLabel)" : mode.label
+    }
+
+    // MARK: - Header
+
+    private var headerBar: some View {
+        ZStack {
+            Button {
+                if isRecording { stopRecording() }
+                service.openFile()
+            } label: {
+                HStack(spacing: 8) {
+                    Text(service.currentFileURL?.deletingPathExtension().lastPathComponent ?? "Untitled")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(PromptoTheme.textPrimary)
+                        .lineLimit(1)
+                    if service.currentFileURL != nil && service.pages != service.savedPages {
+                        Text("Edited")
+                            .font(.system(size: 12))
+                            .foregroundStyle(PromptoTheme.textSecondary)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 2)
+                            .background(PromptoTheme.selected, in: RoundedRectangle(cornerRadius: 6))
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            .focusEffectDisabled()
+            .help("Open script")
+
+            HStack(spacing: 8) {
+                Spacer()
+                Button {
+                    showSettings = true
+                } label: {
+                    HStack(spacing: 8) {
+                        Image(systemName: NotchSettings.shared.listeningMode.icon)
+                            .font(.system(size: 12, weight: .medium))
+                        Text(listeningLabel)
+                            .lineLimit(1)
+                    }
+                }
+                .buttonStyle(PromptoSecondaryButtonStyle(height: 30, fontSize: 13))
+                .help("Guidance settings")
+
+                Button {
+                    showSettings = true
+                } label: {
+                    Image(systemName: "slider.horizontal.3")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(PromptoTheme.textPrimary)
+                        .frame(width: 32, height: 30)
+                        .background(RoundedRectangle(cornerRadius: 8).fill(PromptoTheme.control))
+                        .overlay(RoundedRectangle(cornerRadius: 8).strokeBorder(PromptoTheme.border))
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("Settings")
+                .help("Settings")
+            }
+        }
+        .padding(.leading, 84)
+        .padding(.trailing, 16)
+        .frame(height: 52)
+        .background(PromptoTheme.toolbar)
+        .overlay(alignment: .bottom) {
+            Rectangle().fill(PromptoTheme.divider).frame(height: 1)
+        }
+    }
+
+    // MARK: - Editor
+
+    private var mainContent: some View {
+        VStack(spacing: 0) {
+            if let languageSuggestion {
+                languageSuggestionBanner(languageSuggestion)
+                    .transition(.move(edge: .top).combined(with: .opacity))
+            }
+
+            ZStack {
+                VStack(alignment: .leading, spacing: 20) {
+                    Text("Page \(service.currentPageIndex + 1) of \(service.pages.count)")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(PromptoTheme.textTertiary)
+
+                    HighlightingTextEditor(
+                        text: currentText,
+                        font: .systemFont(ofSize: 20, weight: .regular),
+                        highlightRange: dictationHighlightRange,
+                        caretPosition: $dictationCaretPosition,
+                        editorCaretPosition: $editorCaretPosition,
+                        textColor: PromptoTheme.nsTextBody,
+                        cueColor: PromptoTheme.nsCue,
+                        lineSpacing: 10,
+                        insertionPointColor: PromptoTheme.nsAccent
+                    )
+                    .onChange(of: editorCaretPosition) { _, newPos in
+                        guard isRecording else { return }
+                        // If caret moved away from end of current segment, user clicked elsewhere
+                        let segmentEnd = segmentStart + segmentLength
+                        if newPos != segmentEnd {
+                            beginNewSegment()
+                        }
+                    }
+                    .frame(maxWidth: 720, alignment: .leading)
+                }
+                .padding(.top, 40)
+                .padding(.horizontal, 64)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+
+                if dictation.isRecording {
+                    VStack {
+                        Spacer()
+                        waveformPill
+                            .padding(.bottom, 16)
+                    }
+                    .transition(.scale(scale: 0.8).combined(with: .opacity))
+                }
+
+                // Drop zone overlay — sits on top so the text view doesn't steal the drop
+                if isDroppingPresentation {
+                    VStack(spacing: 8) {
+                        Image(systemName: "doc.text")
+                            .font(.system(size: 28, weight: .light))
+                            .foregroundStyle(PromptoTheme.accent)
+                        Text("Drop PowerPoint (.pptx) file")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(PromptoTheme.textPrimary)
+                        Text("For Keynote or Google Slides,\nexport as PPTX first.")
+                            .font(.system(size: 12))
+                            .foregroundStyle(PromptoTheme.textSecondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(
+                        RoundedRectangle(cornerRadius: 12)
+                            .strokeBorder(PromptoTheme.accent, style: StrokeStyle(lineWidth: 2, dash: [8]))
+                            .background(PromptoTheme.accent.opacity(0.08).clipShape(RoundedRectangle(cornerRadius: 12)))
+                    )
+                    .padding(8)
+                }
+
+                // Invisible drop target covering the editor
+                Color.clear
+                    .contentShape(Rectangle())
+                    .onDrop(of: [.fileURL], isTargeted: $isDroppingPresentation) { providers in
+                        guard let provider = providers.first else { return false }
+                        _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                            guard let url else { return }
+                            DispatchQueue.main.async {
+                                handleDroppedFile(url: url)
+                            }
+                        }
+                        return true
+                    }
+                    .allowsHitTesting(isDroppingPresentation)
+            }
+            .animation(.easeInOut(duration: 0.25), value: isRecording)
+
+            bottomBar
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(PromptoTheme.window)
+    }
+
+    private func handleDroppedFile(url: URL) {
+        let ext = url.pathExtension.lowercased()
+        if ext == "key" {
+            dropAlertTitle = String(localized: "Conversion Required")
+            dropError = String(localized: "Keynote files can't be imported directly. Please export your Keynote presentation as PowerPoint (.pptx) first, then drop the exported file here.")
+            return
+        }
+        guard ext == "pptx" else {
+            dropAlertTitle = String(localized: "Import Error")
+            dropError = String(localized: "Unsupported file. Drop a PowerPoint (.pptx) file.")
+            return
+        }
+        handlePresentationDrop(url: url)
+    }
+
+    private var bottomBar: some View {
+        HStack(spacing: 12) {
+            Text(scriptStats)
+                .font(.system(size: 13))
+                .foregroundStyle(PromptoTheme.textSecondary)
+                .lineLimit(1)
+                .fixedSize()
+            Text("[Brackets] are shown but not read")
+                .font(.system(size: 13))
+                .foregroundStyle(PromptoTheme.textTertiary)
+                .lineLimit(1)
+                .truncationMode(.tail)
+                .layoutPriority(-1)
+
+            Spacer(minLength: 8)
+
+            Button {
+                if isRecording { stopRecording() } else { startRecording() }
+            } label: {
+                HStack(spacing: 8) {
+                    if dictation.isStarting {
+                        ProgressView().controlSize(.small)
+                    } else {
+                        Image(systemName: isRecording ? "stop.fill" : "mic")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundStyle(isRecording ? Color.red : PromptoTheme.textPrimary)
+                    }
+                    Text(isRecording ? "Stop dictation" : "Dictate")
+                }
+            }
+            .buttonStyle(PromptoSecondaryButtonStyle())
+            .disabled(isRunning)
+            .opacity(isRunning ? 0.4 : 1)
+            .fixedSize()
+
+            Button {
+                if isRunning { stop() } else { run() }
+            } label: {
+                HStack(spacing: 8) {
+                    Image(systemName: isRunning ? "stop.fill" : "play.fill")
+                        .font(.system(size: 12, weight: .semibold))
+                    Text(isRunning ? "Stop prompter" : "Start prompter")
+                    if !isRunning {
+                        Text("⌘↩")
+                            .fontWeight(.medium)
+                            .opacity(0.7)
+                    }
+                }
+            }
+            .buttonStyle(PromptoPrimaryButtonStyle())
+            .disabled((!isRunning && !hasAnyContent) || isRecording)
+            .opacity((!hasAnyContent && !isRunning) || isRecording ? 0.4 : 1)
+            .fixedSize()
+        }
+        .padding(.leading, 64)
+        .padding(.trailing, 20)
+        .frame(height: 68)
+        .background(PromptoTheme.window)
+        .overlay(alignment: .top) {
+            Rectangle().fill(PromptoTheme.divider).frame(height: 1)
+        }
+    }
+
+    private var directorOverlay: some View {
+        VStack(spacing: 20) {
+            Spacer()
+
+            Image(systemName: "megaphone.fill")
+                .font(.system(size: 40, weight: .light))
+                .foregroundStyle(.secondary)
+
+            Text("Director Mode")
+                .font(.system(size: 22, weight: .bold))
+
+            Text(service.directorIsReading ? "Reading from director…" : "Waiting for director to send script…")
+                .font(.system(size: 13))
+                .foregroundStyle(.secondary)
+
+            if let ip = BrowserServer.localIPAddress() {
+                let url = "http://\(ip):\(NotchSettings.shared.directorServerPort)"
+
+                if let qrImage = generateDirectorQRCode(from: url) {
+                    Image(nsImage: qrImage)
+                        .interpolation(.none)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 140, height: 140)
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                }
+
+                HStack(spacing: 8) {
+                    Text(url)
+                        .font(.system(size: 13, weight: .semibold, design: .monospaced))
+                        .foregroundStyle(Color.accentColor)
+                        .textSelection(.enabled)
+
+                    Button {
+                        NSPasteboard.general.clearContents()
+                        NSPasteboard.general.setString(url, forType: .string)
+                    } label: {
+                        Image(systemName: "doc.on.doc")
+                            .font(.system(size: 11, weight: .medium))
+                    }
+                    .buttonStyle(.plain)
+                    .foregroundStyle(.secondary)
+                }
+            }
+
+            Spacer()
+
+            Button {
+                showSettings = true
+            } label: {
+                Text("Open Settings")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(.secondary)
+            }
+            .buttonStyle(.plain)
+            .padding(.bottom, 20)
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private func generateDirectorQRCode(from string: String) -> NSImage? {
+        let context = CIContext()
+        let filter = CIFilter.qrCodeGenerator()
+        filter.message = Data(string.utf8)
+        filter.correctionLevel = "M"
+        guard let ciImage = filter.outputImage else { return nil }
+        let scale = 10.0
+        let scaled = ciImage.transformed(by: CGAffineTransform(scaleX: scale, y: scale))
+        guard let cgImage = context.createCGImage(scaled, from: scaled.extent) else { return nil }
+        return NSImage(cgImage: cgImage, size: NSSize(width: scaled.extent.width, height: scaled.extent.height))
+    }
+
+    var body: some View {
+        Group {
+            if NotchSettings.shared.directorModeEnabled {
+                directorOverlay
+                    .background(PromptoTheme.window)
+            } else {
+                VStack(spacing: 0) {
+                    headerBar
+                    HStack(spacing: 0) {
+                        pageSidebar
+                        Rectangle().fill(PromptoTheme.divider).frame(width: 1)
+                        mainContent
+                    }
+                }
+                .ignoresSafeArea(.container, edges: .top)
+            }
+        }
+        .alert(dropAlertTitle, isPresented: Binding(get: { dropError != nil }, set: { if !$0 { dropError = nil } })) {
+            Button("OK") { dropError = nil }
+        } message: {
+            Text(dropError ?? "")
+        }
+        .alert("Microphone Unavailable", isPresented: Binding(
+            get: { dictation.error != nil },
+            set: { if !$0 { dictation.error = nil } }
+        )) {
+            Button("OK") { dictation.error = nil }
+        } message: {
+            Text(dictation.error ?? "")
+        }
+        .frame(minWidth: 900, idealWidth: 1100, minHeight: 640, idealHeight: 720)
+        .background(PromptoTheme.window)
+        .preferredColorScheme(.dark)
+        .tint(PromptoTheme.accent)
+        .onChange(of: showSettings) { _, show in
+            guard show else { return }
+            openWindow(id: SettingsView.windowID)
+            showSettings = false
+        }
+        .sheet(isPresented: $showAbout) {
+            AboutView()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .startPrompter)) { _ in
+            // ⌘↩ from the editor. The main window hides while the prompter runs,
+            // so this only ever starts; Esc stops from the overlay.
+            guard !isRunning, !isRecording, hasAnyContent else { return }
+            isTextFocused = false
+            run()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .openSettings)) { _ in
+            showSettings = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .openAbout)) { _ in
+            showAbout = true
+        }
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in
+            // Sync button state when app is re-activated (e.g. dock click)
+            isRunning = service.overlayController.isShowing
+        }
+        .onChange(of: service.currentPageText, initial: true) { _, text in
+            scheduleLanguageDetection(for: text)
+        }
+        .onChange(of: service.currentPageIndex) { _, _ in
+            if isRecording {
+                stopRecording()
+            }
+            ignoredLanguageIdentifier = nil
+            scheduleLanguageDetection(for: service.currentPageText)
+        }
+        .onChange(of: NotchSettings.shared.speechLocale) { _, _ in
+            if isRecording {
+                stopRecording()
+            }
+            ignoredLanguageIdentifier = nil
+            scheduleLanguageDetection(for: service.currentPageText)
+        }
+        .onDisappear {
+            languageDetectionTask?.cancel()
+            if isRecording {
+                stopRecording()
+            }
+        }
+        .onAppear {
+            // Set default text for the first page if empty
+            if service.pages.count == 1 && service.pages[0].isEmpty {
+                service.pages[0] = defaultText
+            }
+            // Sync button state with overlay
+            if service.overlayController.isShowing {
+                isRunning = true
+            }
+            if PromptoService.shared.launchedExternally {
+                DispatchQueue.main.async {
+                    for window in NSApp.windows where !(window is NSPanel) {
+                        window.orderOut(nil)
+                    }
+                }
+            } else {
+                isTextFocused = true
+            }
+        }
+    }
+
+    // MARK: - Page Sidebar
+
+    private func pagePreview(_ page: String) -> String {
+        let trimmed = page.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.isEmpty { return String(localized: "Empty page") }
+        let words = trimmed.components(separatedBy: .whitespacesAndNewlines).filter { !$0.isEmpty }
+        let preview = words.prefix(8).joined(separator: " ")
+        return preview.count > 40 ? String(preview.prefix(40)) + "…" : preview
+    }
+
+    private func selectPage(_ index: Int) {
+        if isRecording { stopRecording() }
+        withAnimation(.easeInOut(duration: 0.15)) {
+            service.currentPageIndex = index
+        }
+    }
+
+    private func addPage() {
+        if isRecording { stopRecording() }
+        withAnimation(.easeInOut(duration: 0.2)) {
+            service.pages.append("")
+            service.currentPageIndex = service.pages.count - 1
+        }
+    }
+
+    private func pageRow(index: Int, page: String) -> some View {
+        let isCurrent = index == service.currentPageIndex
+        let isRead = service.readPages.contains(index)
+        return Button {
+            selectPage(index)
+        } label: {
+            HStack(alignment: .top, spacing: 10) {
+                Text("\(index + 1)")
+                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                    .foregroundStyle(isCurrent ? PromptoTheme.onAccent : PromptoTheme.textSecondary)
+                    .frame(width: 22, height: 22)
+                    .background(
+                        RoundedRectangle(cornerRadius: 6)
+                            .fill(isCurrent ? PromptoTheme.accent : (isRead ? Color.green.opacity(0.3) : PromptoTheme.control))
+                    )
+                Text(pagePreview(page))
+                    .font(.system(size: 13))
+                    .lineSpacing(3)
+                    .foregroundStyle(isCurrent ? PromptoTheme.textPrimary : PromptoTheme.textSecondary)
+                    .lineLimit(2)
+                    .multilineTextAlignment(.leading)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 2)
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 10)
+            .background(
+                RoundedRectangle(cornerRadius: 8)
+                    .fill(isCurrent ? PromptoTheme.selected : Color.clear)
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isCurrent ? .isSelected : [])
+        .contextMenu {
+            if service.pages.count > 1 {
+                Button(role: .destructive) {
+                    removePage(at: index)
+                } label: {
+                    Label("Delete Page", systemImage: "trash")
+                }
+            }
+        }
+    }
+
+    private var pageSidebar: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            HStack {
+                Text("Pages")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(PromptoTheme.textSecondary)
+                Spacer()
+                Text("\(service.pages.count)")
+                    .font(.system(size: 12))
+                    .foregroundStyle(PromptoTheme.textTertiary)
+            }
+            .padding(.horizontal, 8)
+            .padding(.bottom, 8)
+
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 4) {
+                    ForEach(Array(service.pages.enumerated()), id: \.offset) { index, page in
+                        pageRow(index: index, page: page)
+                    }
+
+                    Button(action: addPage) {
+                        HStack(spacing: 6) {
+                            Image(systemName: "plus")
+                                .font(.system(size: 12, weight: .semibold))
+                            Text("Add page")
+                                .font(.system(size: 13, weight: .medium))
+                        }
+                        .foregroundStyle(PromptoTheme.textSecondary)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 36)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 8)
+                                .strokeBorder(PromptoTheme.dashed, style: StrokeStyle(lineWidth: 1, dash: [4, 3]))
+                        )
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .padding(.top, 4)
+                }
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Import slides")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(PromptoTheme.textPrimary)
+                Text("Drop a .pptx here — speaker notes become pages.")
+                    .font(.system(size: 12))
+                    .lineSpacing(2)
+                    .foregroundStyle(PromptoTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .padding(12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(RoundedRectangle(cornerRadius: 10).fill(PromptoTheme.card))
+            .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(PromptoTheme.divider))
+            .padding(.top, 8)
+        }
+        .padding(.vertical, 16)
+        .padding(.horizontal, 12)
+        .frame(width: 240)
+        .frame(maxHeight: .infinity)
+        .background(PromptoTheme.sidebar)
+        .onDrop(of: [.fileURL], isTargeted: $isDroppingPresentation) { providers in
+            guard let provider = providers.first else { return false }
+            _ = provider.loadObject(ofClass: URL.self) { url, _ in
+                guard let url else { return }
+                DispatchQueue.main.async { handleDroppedFile(url: url) }
+            }
+            return true
+        }
+    }
+
+    // MARK: - Actions
+
+    private func removePage(at index: Int) {
+        guard service.pages.count > 1 else { return }
+        if isRecording {
+            stopRecording()
+        }
+        withAnimation(.easeInOut(duration: 0.2)) {
+            service.pages.remove(at: index)
+            if service.currentPageIndex >= service.pages.count {
+                service.currentPageIndex = service.pages.count - 1
+            } else if service.currentPageIndex > index {
+                service.currentPageIndex -= 1
+            }
+        }
+    }
+
+    private func run() {
+        guard hasAnyContent else { return }
+        // Resign text editor focus before hiding the window to avoid ViewBridge crashes
+        isTextFocused = false
+        service.onOverlayDismissed = { [self] in
+            isRunning = false
+            service.readPages.removeAll()
+            NSApp.activate(ignoringOtherApps: true)
+            NSApp.windows.first?.makeKeyAndOrderFront(nil)
+        }
+        service.readPages.removeAll()
+        // If the current page is empty, find the first non-empty page
+        let currentText = service.currentPageText.trimmingCharacters(in: .whitespacesAndNewlines)
+        if currentText.isEmpty {
+            if let firstNonEmpty = service.pages.firstIndex(where: { !$0.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty }) {
+                service.currentPageIndex = firstNonEmpty
+            }
+        }
+        service.readCurrentPage()
+        isRunning = true
+    }
+
+    @State private var isImporting = false
+
+    private func handlePresentationDrop(url: URL) {
+        guard service.confirmDiscardIfNeeded() else { return }
+        if isRecording {
+            stopRecording()
+        }
+        isImporting = true
+
+        DispatchQueue.global(qos: .userInitiated).async {
+            do {
+                let notes = try PresentationNotesExtractor.extractNotes(from: url)
+                DispatchQueue.main.async {
+                    service.pages = notes
+                    service.savedPages = notes
+                    service.currentPageIndex = 0
+                    service.readPages.removeAll()
+                    service.currentFileURL = nil
+                    service.rememberDocumentURL(url)
+                    isImporting = false
+                }
+            } catch {
+                DispatchQueue.main.async {
+                    dropError = error.localizedDescription
+                    isImporting = false
+                }
+            }
+        }
+    }
+
+    private func stop() {
+        service.overlayController.dismiss()
+        service.readPages.removeAll()
+        isRunning = false
+    }
+}
+
+// MARK: - About View
+
+struct AboutView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    private var appVersion: String {
+        Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0"
+    }
+
+    var body: some View {
+        VStack(spacing: 16) {
+            // App icon
+            if let icon = NSImage(named: "AppIcon") {
+                Image(nsImage: icon)
+                    .resizable()
+                    .frame(width: 80, height: 80)
+                    .clipShape(RoundedRectangle(cornerRadius: 18))
+            }
+
+            // App name & version
+            VStack(spacing: 4) {
+                Text("Prompto")
+                    .font(.system(size: 20, weight: .bold))
+                Text("Version \(appVersion)")
+                    .font(.system(size: 12))
+                    .foregroundStyle(.secondary)
+            }
+
+            // Description
+            Text("A free, open-source teleprompter that highlights your script in real-time as you speak.")
+                .font(.system(size: 13))
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 16)
+
+            // Links
+            HStack(spacing: 12) {
+                Link(destination: URL(string: "https://github.com/PierfrancescoAmendola/prompto")!) {
+                    HStack(spacing: 5) {
+                        Image(systemName: "chevron.left.forwardslash.chevron.right")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text("GitHub")
+                            .font(.system(size: 12, weight: .medium))
+                    }
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(Color.primary.opacity(0.08))
+                    .clipShape(Capsule())
+                }
+
+                Link(destination: URL(string: "https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html")!) {
+                    HStack(spacing: 5) {
+                        Image(systemName: "hand.raised.fill")
+                            .font(.system(size: 11, weight: .semibold))
+                        Text("Privacy")
+                            .font(.system(size: 12, weight: .medium))
+                    }
+                    .foregroundStyle(.primary)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 7)
+                    .background(Color.primary.opacity(0.08))
+                    .clipShape(Capsule())
+                }
+            }
+
+            Divider().padding(.horizontal, 20)
+
+            VStack(spacing: 4) {
+                Text("Made by Pierfrancesco Amendola")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.secondary)
+                Text("Based on Prompto by Fatih Kadir Akin · original idea by Semih Kışlar")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Button("OK") {
+                dismiss()
+            }
+            .buttonStyle(.borderedProminent)
+            .controlSize(.small)
+            .padding(.top, 4)
+        }
+        .padding(24)
+        .frame(width: 320)
+        .background(.ultraThinMaterial)
+    }
+}
+
+#Preview {
+    ContentView()
+}
