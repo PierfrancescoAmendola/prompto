@@ -16,7 +16,7 @@ extension Notification.Name {
 
 class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let lifecycleLogger = Logger(
-        subsystem: Bundle.main.bundleIdentifier ?? "com.pierfrancesco.prompto",
+        subsystem: Bundle.main.bundleIdentifier ?? "com.pierfrancesco.prompto.app",
         category: "AppLifecycle"
     )
 

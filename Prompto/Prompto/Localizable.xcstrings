@@ -209,12 +209,12 @@
         }
       }
     },
-    "Based on Prompto by Fatih Kadir Akin · original idea by Semih Kışlar" : {
+    "Based on Textream by Fatih Kadir Akın · original idea by Semih Kışlar" : {
       "localizations" : {
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Basato su Prompto di Fatih Kadir Akin · idea originale di Semih Kışlar"
+            "value" : "Basato su Textream di Fatih Kadir Akın · idea originale di Semih Kışlar"
           }
         }
       }

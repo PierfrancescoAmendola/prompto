@@ -106,7 +106,7 @@ if [ -n "${SIGNING_IDENTITY:-}" ]; then
     --force \
     --sign "$SIGNING_IDENTITY" \
     --timestamp \
-    --identifier com.pierfrancesco.prompto.dmg \
+    --identifier com.pierfrancesco.prompto.app.dmg \
     "$DMG_PATH"
 
   codesign --verify --strict --verbose=2 "$DMG_PATH"

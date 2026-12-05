@@ -154,14 +154,21 @@ struct SettingsView: View {
                     )
 
                     NavigationLink {
+                        TextreamLicenseView()
+                    } label: {
+                        Label("Textream License (MIT)", systemImage: "doc.text.fill")
+                    }
+                    .accessibilityHint("Shows the MIT license of the Textream code this app is based on")
+
+                    NavigationLink {
                         OpenDyslexicLicenseView()
                     } label: {
-                        Label("Acknowledgements", systemImage: "doc.text.fill")
+                        Label("OpenDyslexic License", systemImage: "doc.text.fill")
                     }
                     .accessibilityHint("Shows the OpenDyslexic font license")
 
                     VStack(spacing: 4) {
-                        Text("Made by Fatih Kadir Akin")
+                        Text("Based on Textream by Fatih Kadir Akın")
                             .font(.footnote.weight(.medium))
                         Text("Original idea by Semih Kışlar")
                             .font(.caption)
@@ -217,6 +224,48 @@ struct SettingsView: View {
         return supported.first(where: { $0.language.languageCode?.identifier == language })
             ?? supported.first(where: { $0.identifier == "en-US" })
             ?? supported.first
+    }
+}
+
+struct TextreamLicenseView: View {
+    private static let licenseText = """
+    MIT License
+
+    Copyright (c) 2026 Fatih Kadir Akin
+    Copyright (c) 2026 Pierfrancesco Amendola (Prompto modifications)
+
+    Permission is hereby granted, free of charge, to any person obtaining a copy
+    of this software and associated documentation files (the "Software"), to deal
+    in the Software without restriction, including without limitation the rights
+    to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+    copies of the Software, and to permit persons to whom the Software is
+    furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in all
+    copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+    AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+    LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+    OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+    SOFTWARE.
+
+    This app is based on Textream by Fatih Kadir Akin (https://github.com/f/textream),
+    which is distributed under the MIT License above.
+    """
+
+    var body: some View {
+        ScrollView {
+            Text(Self.licenseText)
+                .font(.footnote.monospaced())
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding()
+        }
+        .navigationTitle("Textream License")
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

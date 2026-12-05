@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#download">Download</a> · <a href="#ios-26-companion">iPhone &amp; iPad</a> · <a href="#features">Features</a> · <a href="#how-it-works">How It Works</a> · <a href="#building-from-source">Build</a> · <a href="https://textream.net/privacy.html">Privacy</a>
+  <a href="#download">Download</a> · <a href="#ios-26-companion">iPhone &amp; iPad</a> · <a href="#features">Features</a> · <a href="#how-it-works">How It Works</a> · <a href="#building-from-source">Build</a> · <a href="https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html">Privacy</a>
 </p>
 
 <p align="center">
@@ -30,15 +30,8 @@ Paste your script, hit play, and start speaking. When you're done, the overlay c
 
 ## Download
 
-**[Download Prompto from the App Store](https://apps.apple.com/app/textream/id6800061488)** for Mac, iPhone, and iPad.
+**[Download the latest .dmg from GitHub Releases](https://github.com/PierfrancescoAmendola/prompto/releases/latest)** for macOS.
 
-Or **[download the latest .dmg from GitHub Releases](https://github.com/f/textream/releases/latest)**.
-
-Or install with Homebrew:
-
-```bash
-brew install textream
-```
 
 > Requires **macOS 15 Sequoia** or later. Works on Apple Silicon and Intel.
 
@@ -156,7 +149,7 @@ Let someone else control your teleprompter remotely. A director can write, edit,
 - **Tap to jump** — Tap any word in the overlay to jump the tracker to that position.
 - **Pause & resume** — Go off-script, take a break, come back. The tracker picks up where you left off.
 - **Mute / unmute** — Toggle the microphone on or off from the overlay in any mode.
-- **Private by design** — No accounts, ads, analytics, or Prompto-operated cloud service. Scripts and settings stay under your control. In Word Tracking mode, macOS speech recognition may send microphone audio to Apple for processing; see the [privacy policy](https://textream.net/privacy.html).
+- **Private by design** — No accounts, ads, analytics, or Prompto-operated cloud service. Scripts and settings stay under your control. In Word Tracking mode, macOS speech recognition may send microphone audio to Apple for processing; see the [privacy policy](https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html).
 - **Auto update checker** — Checks GitHub Releases for new versions on launch and from the Prompto menu.
 - **Open source** — MIT licensed. Contributions welcome.
 
@@ -210,7 +203,7 @@ You can install and try the development build on your own device with [a persona
 2. In **Xcode → Settings → Accounts**, add your Apple Account.
 3. Connect your unlocked iPhone or iPad to the Mac. Trust the computer if the device asks, then wait for it to appear in Xcode's run-destination menu.
 4. Select the **Prompto** project, select the **PromptoiOS** target, and open **Signing & Capabilities**.
-5. Leave **Automatically manage signing** enabled and choose your personal team. If Xcode reports that `com.pierfrancesco.prompto` is unavailable, change the bundle identifier to a unique value such as `com.yourname.prompto.dev`.
+5. Leave **Automatically manage signing** enabled and choose your personal team. If Xcode reports that `com.pierfrancesco.prompto.app` is unavailable, change the bundle identifier to a unique value such as `com.yourname.prompto.dev`.
 6. Select the **PromptoiOS** scheme and your connected device in the Xcode toolbar, then press **⌘R** or choose **Product → Run**.
 7. If prompted, enable [**Developer Mode**](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device) on the device in **Settings → Privacy & Security → Developer Mode**, restart the device, confirm Developer Mode after restart, and run the app from Xcode again.
 8. Accept the camera, microphone, speech-recognition, and Photos permissions only for the features you want to test.
@@ -416,5 +409,5 @@ MIT
 <p align="center">
   Original idea by <a href="https://x.com/semihdev">Semih Kışlar</a> — thanks to him!<br>
   Made by <a href="https://fka.dev">Fatih Kadir Akin</a><br>
-  <a href="https://textream.net/privacy.html">Privacy</a> · <a href="https://textream.net/support.html">Support</a>
+  <a href="https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html">Privacy</a> · <a href="https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/support.html">Support</a>
 </p>

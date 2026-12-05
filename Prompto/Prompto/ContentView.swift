@@ -994,7 +994,7 @@ struct AboutView: View {
                 Text("Made by Pierfrancesco Amendola")
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(.secondary)
-                Text("Based on Prompto by Fatih Kadir Akin · original idea by Semih Kışlar")
+                Text("Based on Textream by Fatih Kadir Akın · original idea by Semih Kışlar")
                     .font(.system(size: 11))
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
