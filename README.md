@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="#download">Download</a> · <a href="#ios-26-companion">iPhone &amp; iPad</a> · <a href="#features">Features</a> · <a href="#how-it-works">How It Works</a> · <a href="#building-from-source">Build</a> · <a href="https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html">Privacy</a>
+  <a href="#based-on-textream">Based on Textream</a> · <a href="#download">Download</a> · <a href="#ios-26-companion">iPhone &amp; iPad</a> · <a href="#features">Features</a> · <a href="#how-it-works">How It Works</a> · <a href="#building-from-source">Build</a> · <a href="https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html">Privacy</a>
 </p>
 
 <p align="center">
@@ -28,16 +28,39 @@ Prompto is a free, open-source teleprompter that guides you through your script 
 
 Paste your script, hit play, and start speaking. When you're done, the overlay closes automatically.
 
+## Based on Textream
+
+Prompto is a modified version of **[Textream](https://github.com/f/textream)** by **[Fatih Kadir Akın](https://fka.dev)**, based on an original idea by **[Semih Kışlar](https://x.com/semihdev)**. It starts from Textream 1.7.1.
+
+The teleprompter engine is Textream's work, not ours: word tracking and the other guidance modes, the notch, floating and fullscreen overlays, external display output, Remote Connection, Director Mode, PowerPoint import, and the iPhone and iPad app. Thanks to Fatih and to [everyone who contributed to Textream](https://github.com/f/textream/graphs/contributors). Their commits are preserved in this repository's history.
+
+Prompto is an independent project, not affiliated with or endorsed by the Textream authors.
+
+### What we changed
+
+| Area | In Textream 1.7.1 | In Prompto |
+|---|---|---|
+| **Mac editor** | Compact translucent window with icon-only record and play buttons | Redesigned dark window with a restyled page sidebar, larger text, more line spacing, and labeled **Dictate** and **Start prompter** buttons |
+| **Script length** | Not shown | Live word count and estimated reading time (150 words per minute), leaving out `[bracketed]` cues |
+| **Mac settings** | Sheet attached to the editor | Separate window with a redesigned layout and a sample-text preview inside Appearance |
+| **Mac app language** | English interface | English and Italian, with a language picker in Settings |
+| **Text options on Mac** | Four sizes, six highlight colors | Added a medium size (18 pt) and an amber highlight, now the default |
+| **iPhone and iPad look** | Indigo accent | Amber accent with dark text on amber buttons for contrast, and larger sentence-case labels in place of small capitals |
+| **Identity** | Textream name, icon, and `textream://` links | Prompto name, icon, bundle identifiers, and `prompto://` links |
+
+We also pointed the update checker, support, and privacy links at this repository, removed Textream's App Store and Homebrew distribution links, and added the Textream license to the iOS About screen.
+
+Scripts are still saved as `.textream` files, so the file format stays the same.
+
 ## Download
 
-**[Download the latest .dmg from GitHub Releases](https://github.com/PierfrancescoAmendola/prompto/releases/latest)** for macOS.
-
+There is no packaged release yet, so for now [build Prompto from source](#building-from-source). When a `.dmg` is published, it will appear on [GitHub Releases](https://github.com/PierfrancescoAmendola/prompto/releases).
 
 > Requires **macOS 15 Sequoia** or later. Works on Apple Silicon and Intel.
 
 ## iOS 26 Companion
 
-The Prompto companion for iPhone and iPad is part of the same universal App Store listing as the Mac app.
+The Prompto companion for iPhone and iPad is not on the App Store. You can [install it on your own device with Xcode](#install-on-an-iphone-or-ipad-with-xcode).
 
 - **Portrait and landscape** — A fullscreen teleprompter layout adapts to both orientations.
 - **Mirror mode for teleprompter glass** — Read mode can flip the prompt horizontally, vertically, or on both axes whenever the device is in landscape. The prompt controls stay readable, and a compact ↔ button opens live mirror, position, text-size, speed, and playback-control settings.
@@ -97,8 +120,8 @@ The Prompto companion for iPhone and iPad is part of the same universal App Stor
 | Setting | Options |
 |---|---|
 | **Font Family** | Sans, Serif, Mono, OpenDyslexic (dyslexia-friendly) |
-| **Font Size** | XS (14 pt), SM (16 pt), LG (20 pt), XL (24 pt) |
-| **Highlight Color** | White, Yellow, Green, Blue, Pink, Orange |
+| **Font Size** | XS (14 pt), S (16 pt), M (18 pt), L (20 pt), XL (24 pt) |
+| **Highlight Color** | Amber (default), White, Yellow, Green, Blue, Pink, Orange |
 
 ### External Display & Sidecar
 
@@ -116,7 +139,7 @@ The Prompto companion for iPhone and iPad is part of the same universal App Stor
 
 View your teleprompter on **any device** — phone, tablet, or another computer — via a local network browser connection.
 
-- **Enable in Settings → Remote** — Starts a lightweight HTTP + WebSocket server on your Mac.
+- **Enable in Settings → Remote viewer** — Starts a lightweight HTTP + WebSocket server on your Mac.
 - **QR code** — Scan the generated QR code from your phone or tablet to open the teleprompter instantly.
 - **Real-time sync** — Words highlight, waveform animates, and progress updates in real time over WebSocket.
 - **Mirror mode (per device)** — Tap **Mirror** in the remote view to flip the prompt horizontally for teleprompter glass. The choice is remembered on that device, and `?mirror=1` or `?mirror=0` in the URL presets it.
@@ -228,7 +251,10 @@ Prompto/
 │   ├── NotchOverlayController.swift   # Dynamic Island + floating overlay
 │   ├── ExternalDisplayController.swift # Sidecar / external display output
 │   ├── NotchSettings.swift            # User preferences and presets
-│   ├── SettingsView.swift             # Tabbed settings UI
+│   ├── SettingsView.swift             # Settings window
+│   ├── PromptoTheme.swift             # Colors and shared control styles
+│   ├── AppLanguage.swift              # In-app language override
+│   ├── Localizable.xcstrings          # English and Italian strings
 │   ├── MarqueeTextView.swift          # Word flow layout and highlighting
 │   ├── BrowserServer.swift            # Remote connection HTTP + WebSocket server
 │   ├── DirectorServer.swift           # Director mode HTTP + WebSocket server
@@ -402,12 +428,12 @@ asyncio.run(director())
 
 ## License
 
-MIT
+[MIT](LICENSE). Copyright © 2026 Fatih Kadir Akin for Textream, and © 2026 Pierfrancesco Amendola for the Prompto modifications. The bundled OpenDyslexic font has [its own license](Prompto/Prompto/Fonts/OpenDyslexic-OFL.txt).
 
 ---
 
 <p align="center">
-  Original idea by <a href="https://x.com/semihdev">Semih Kışlar</a> — thanks to him!<br>
-  Made by <a href="https://fka.dev">Fatih Kadir Akin</a><br>
+  Based on <a href="https://github.com/f/textream">Textream</a> by <a href="https://fka.dev">Fatih Kadir Akın</a> · original idea by <a href="https://x.com/semihdev">Semih Kışlar</a><br>
+  Prompto modifications by <a href="https://github.com/PierfrancescoAmendola">Pierfrancesco Amendola</a><br>
   <a href="https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/privacy.html">Privacy</a> · <a href="https://github.com/PierfrancescoAmendola/prompto/blob/master/docs/support.html">Support</a>
 </p>
